@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 *.pyo
 semantic/cves_semantic.json
+semantic/cves_semantic_multi.json

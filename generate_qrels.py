@@ -12,6 +12,9 @@ SOLR_URLS = {
 SEMANTIC_URL = "http://localhost:8983/solr/cves_semantic/select"
 SEMANTIC_MODEL = "all-MiniLM-L6-v2"
 _semantic_model = None
+SEMANTIC_MULTI_URL = "http://localhost:8983/solr/cves_semantic_multi/select"
+MULTI_TOPK = 150
+HYBRID_DEPTH = 100
 
 CSV_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
@@ -52,8 +55,7 @@ def get_solr_doc_ids(solr_endpoint, query_text, setup_params):
     docs = data.get("response", {}).get("docs", [])
     return [doc["cve_id"] for doc in docs if doc.get("cve_id")]
 
-
-def get_semantic_doc_ids(query_text):
+def solr_knn(url, query_text, top_k, fl="cve_id", fq=None):
     global _semantic_model
     if _semantic_model is None:
         from sentence_transformers import SentenceTransformer
@@ -61,27 +63,83 @@ def get_semantic_doc_ids(query_text):
 
     embedding = _semantic_model.encode(query_text, convert_to_tensor=False).tolist()
     vector = "[" + ",".join(map(str, embedding)) + "]"
-    params = {
-        "q": f"{{!knn f=vector topK={ROWS_TO_FETCH}}}{vector}",
-        "rows": ROWS_TO_FETCH,
-        "fl": "cve_id",
-        "wt": "json",
-    }
-    request = urllib.request.Request(SEMANTIC_URL, data=urllib.parse.urlencode(params).encode("utf-8"))
+    params = {"q": f"{{!knn f=vector topK={top_k}}}{vector}", "rows": top_k, "fl": fl, "wt": "json"}
+    if fq:
+        params["fq"] = fq
+    request = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode("utf-8"))
     with urllib.request.urlopen(request) as response:
         data = json.loads(response.read().decode("utf-8"))
+    return data.get("response", {}).get("docs", [])
 
-    docs = data.get("response", {}).get("docs", [])
+def get_semantic_doc_ids(query_text):
+    docs = solr_knn(SEMANTIC_URL, query_text, ROWS_TO_FETCH)
     return [doc["cve_id"] for doc in docs if doc.get("cve_id")]
 
+def multi_vector_retriever(mode, vec_types=None):
+    fq = "vec_type:(" + " OR ".join(vec_types) + ")" if vec_types else None
+
+    def retrieve(query_text):
+        docs = solr_knn(SEMANTIC_MULTI_URL, query_text, MULTI_TOPK, fl="cve_id,score", fq=fq)
+        by_cve = {}
+        for doc in docs:
+            by_cve.setdefault(doc["cve_id"], []).append(doc["score"])
+        aggregate = max if mode == "max" else (lambda s: sum(s) / len(s))
+        scores = {cve_id: aggregate(s) for cve_id, s in by_cve.items()}
+        return sorted(scores, key=scores.get, reverse=True)[:ROWS_TO_FETCH]
+    return retrieve
 
 def lexical(setup_name):
     return lambda query_text: get_solr_doc_ids(SOLR_URLS[setup_name], query_text, SETUPS[setup_name])
+
+def scored_lexical(setup_name):
+    def fetch(query_text):
+        params = {"q": query_text, "rows": HYBRID_DEPTH, "fl": "cve_id,score", "wt": "json"}
+        params.update(SETUPS[setup_name])
+        url = f"{SOLR_URLS[setup_name]}?{urllib.parse.urlencode(params)}"
+        with urllib.request.urlopen(url) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        return [(d["cve_id"], d["score"]) for d in data.get("response", {}).get("docs", []) if d.get("cve_id")]
+    return fetch
+
+
+def scored_semantic(query_text):
+    docs = solr_knn(SEMANTIC_URL, query_text, HYBRID_DEPTH, fl="cve_id,score")
+    return [(d["cve_id"], d["score"]) for d in docs if d.get("cve_id")]
+
+
+def hybrid_retriever(fetchers, fusion="rrf", weights=None, k=60):
+    weights = weights or [1.0] * len(fetchers)
+
+    def retrieve(query_text):
+        fused = {}
+        for fetch, weight in zip(fetchers, weights):
+            results = fetch(query_text)
+            if not results:
+                continue
+            if fusion == "rrf":
+                for rank, (cve_id, _) in enumerate(results, start=1):
+                    fused[cve_id] = fused.get(cve_id, 0.0) + weight / (k + rank)
+            else:
+                scores = [s for _, s in results]
+                low, high = min(scores), max(scores)
+                for cve_id, score in results:
+                    norm = (score - low) / (high - low) if high > low else 1.0
+                    fused[cve_id] = fused.get(cve_id, 0.0) + weight * norm
+        return sorted(fused, key=fused.get, reverse=True)[:ROWS_TO_FETCH]
+    return retrieve
 
 RETRIEVERS = {
     "simple": lexical("simple"),
     "advanced": lexical("advanced"),
     "semantic": get_semantic_doc_ids,
+    "semantic_multi_max": multi_vector_retriever("max", ["desc", "product", "summary"]),
+    "semantic_multi_avg": multi_vector_retriever("avg", ["desc", "product", "summary"]),
+    "multi_ctx_max": multi_vector_retriever("max", ["ctx"]),
+    "multi_ctx_summary_max": multi_vector_retriever("max", ["ctx", "summary"]),
+    "hybrid_rrf": hybrid_retriever([scored_lexical("advanced"), scored_semantic]),
+    "hybrid_rrf_sem2": hybrid_retriever([scored_lexical("advanced"), scored_semantic], weights=[1.0, 2.0]),
+    "hybrid_linear_50": hybrid_retriever([scored_lexical("advanced"), scored_semantic], fusion="linear", weights=[0.5, 0.5]),
+    "hybrid_linear_30": hybrid_retriever([scored_lexical("advanced"), scored_semantic], fusion="linear", weights=[0.3, 0.7]),
 }
 
 def run_setup(name, retrieve):

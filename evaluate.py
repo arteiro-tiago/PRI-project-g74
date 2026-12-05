@@ -9,7 +9,7 @@ import numpy as np
 QRELS_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
 FIGURE_PATH = Path("figures") / "pr_curves.png"
-SETUPS = ["simple", "advanced", "semantic"]
+SETUPS = ["simple", "advanced", "semantic", "semantic_multi_max", "semantic_multi_avg", "multi_ctx_max", "multi_ctx_summary_max", "hybrid_rrf", "hybrid_rrf_sem2", "hybrid_linear_50", "hybrid_linear_30"]
 K = 10
 RECALL_LEVELS = np.linspace(0.0, 1.0, 11)
 
