@@ -1,0 +1,16 @@
+{
+    "add-field-type": [
+        {
+            "name": "cveVector",
+            "class": "solr.DenseVectorField",
+            "vectorDimension": 384,
+            "similarityFunction": "cosine",
+            "knnAlgorithm": "hnsw"
+        }
+    ],
+    "add-field": [
+        {"name": "cve_id", "type": "string", "indexed": true, "stored": true},
+        {"name": "cvss_severity", "type": "string", "indexed": true, "stored": true},
+        {"name": "vector", "type": "cveVector", "indexed": true, "stored": true}
+    ]
+}
