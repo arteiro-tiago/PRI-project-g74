@@ -9,7 +9,7 @@ import numpy as np
 QRELS_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
 FIGURE_PATH = Path("figures") / "pr_curves.png"
-SETUPS = ["simple", "advanced"]
+SETUPS = ["simple", "advanced", "semantic"]
 K = 10
 RECALL_LEVELS = np.linspace(0.0, 1.0, 11)
 
@@ -114,15 +114,18 @@ def print_results(queries, results):
 
     print("\nLaTeX rows:")
     for q_id in queries:
-        s, a = results["simple"][q_id], results["advanced"][q_id]
-        print(f"Q{q_id} & {s['p10']:.2f} & {a['p10']:.2f} & {s['ap']:.2f} & {a['ap']:.2f} \\\\")
-    maps = [np.mean([results[setup][q]["ap"] for q in queries]) for setup in SETUPS]
-    print(f"\\textbf{{MAP}} & & & {maps[0]:.2f} & {maps[1]:.2f} \\\\")
+        p10s = " & ".join(f"{results[s][q_id]['p10']:.2f}" for s in SETUPS)
+        aps = " & ".join(f"{results[s][q_id]['ap']:.2f}" for s in SETUPS)
+        print(f"Q{q_id} & {p10s} & {aps} \\\\")
+    maps = " & ".join(f"{np.mean([results[s][q]['ap'] for q in queries]):.2f}" for s in SETUPS)
+    print(f"\\textbf{{MAP}} & {'& ' * len(SETUPS)}{maps} \\\\")
 
 
 def plot_pr_curves(queries, results):
     fig, axes = plt.subplots(1, len(queries) + 1, figsize=(4 * (len(queries) + 1), 4), sharey=True)
-    styles = {"simple": ("#475467", "--"), "advanced": ("#1F4FD8", "-")}
+    palette = ["#475467", "#1F4FD8", "#D92D20", "#12B76A", "#F79009", "#7A5AF8"]
+    linestyles = ["--", "-", "-.", ":", "-", "--"]
+    styles = {s: (palette[i % len(palette)], linestyles[i % len(linestyles)]) for i, s in enumerate(SETUPS)}
 
     for ax, q_id in zip(axes, queries):
         for setup in SETUPS:

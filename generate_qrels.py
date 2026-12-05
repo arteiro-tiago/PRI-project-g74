@@ -1,5 +1,6 @@
 import csv
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -8,6 +9,9 @@ SOLR_URLS = {
     "simple": "http://localhost:8983/solr/cves_simple/select",
     "advanced": "http://localhost:8983/solr/cves_advanced/select",
 }
+SEMANTIC_URL = "http://localhost:8983/solr/cves_semantic/select"
+SEMANTIC_MODEL = "all-MiniLM-L6-v2"
+_semantic_model = None
 
 CSV_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
@@ -49,6 +53,56 @@ def get_solr_doc_ids(solr_endpoint, query_text, setup_params):
     return [doc["cve_id"] for doc in docs if doc.get("cve_id")]
 
 
+def get_semantic_doc_ids(query_text):
+    global _semantic_model
+    if _semantic_model is None:
+        from sentence_transformers import SentenceTransformer
+        _semantic_model = SentenceTransformer(SEMANTIC_MODEL)
+
+    embedding = _semantic_model.encode(query_text, convert_to_tensor=False).tolist()
+    vector = "[" + ",".join(map(str, embedding)) + "]"
+    params = {
+        "q": f"{{!knn f=vector topK={ROWS_TO_FETCH}}}{vector}",
+        "rows": ROWS_TO_FETCH,
+        "fl": "cve_id",
+        "wt": "json",
+    }
+    request = urllib.request.Request(SEMANTIC_URL, data=urllib.parse.urlencode(params).encode("utf-8"))
+    with urllib.request.urlopen(request) as response:
+        data = json.loads(response.read().decode("utf-8"))
+
+    docs = data.get("response", {}).get("docs", [])
+    return [doc["cve_id"] for doc in docs if doc.get("cve_id")]
+
+
+def lexical(setup_name):
+    return lambda query_text: get_solr_doc_ids(SOLR_URLS[setup_name], query_text, SETUPS[setup_name])
+
+RETRIEVERS = {
+    "simple": lexical("simple"),
+    "advanced": lexical("advanced"),
+    "semantic": get_semantic_doc_ids,
+}
+
+def run_setup(name, retrieve):
+    run_path = RUNS_DIR / f"{name}.json"
+    run = {}
+    try:
+        for q_id, q_text in QUERIES.items():
+            print(f"Running query [{q_id}] on '{name}'")
+            run[q_id] = retrieve(q_text)
+    except (urllib.error.URLError, ImportError) as error:
+        print(f"Skipping '{name}' ({error})")
+        if run_path.exists():
+            with open(run_path, encoding="utf-8") as run_file:
+                return json.load(run_file)
+        return {}
+
+    with open(run_path, "w", encoding="utf-8") as run_file:
+        json.dump(run, run_file, indent=4)
+    print(f"Saved ranking to '{run_path}'")
+    return run
+
 def load_existing_judgments(path):
     """Keep relevance labels already filled in, so re-running never erases them."""
     if not Path(path).exists():
@@ -67,18 +121,10 @@ def main():
     judgments = load_existing_judgments(CSV_FILENAME)
     pooled_docs = {q_id: set() for q_id in QUERIES}
 
-    for setup_name, endpoint in SOLR_URLS.items():
-        run = {}
-        for q_id, q_text in QUERIES.items():
-            print(f"Running query [{q_id}] on '{setup_name}' core")
-            doc_ids = get_solr_doc_ids(endpoint, q_text, SETUPS[setup_name])
-            run[q_id] = doc_ids
-            pooled_docs[q_id].update(doc_ids)
-
-        run_path = RUNS_DIR / f"{setup_name}.json"
-        with open(run_path, "w", encoding="utf-8") as run_file:
-            json.dump(run, run_file, indent=4)
-        print(f"Saved ranking to '{run_path}'")
+    for name, retrieve in RETRIEVERS.items():
+        run = run_setup(name, retrieve)
+        for q_id, doc_ids in run.items():
+            pooled_docs.setdefault(q_id, set()).update(doc_ids)
 
     with open(CSV_FILENAME, mode="w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=FIELDNAMES)
