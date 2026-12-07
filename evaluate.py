@@ -9,7 +9,7 @@ import numpy as np
 QRELS_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
 FIGURE_PATH = Path("figures") / "pr_curves.png"
-SETUPS = ["simple", "advanced"]
+SETUPS = ["simple", "advanced", "llm_rerank"]
 K = 10
 RECALL_LEVELS = np.linspace(0.0, 1.0, 11)
 
@@ -122,7 +122,7 @@ def print_results(queries, results):
 
 def plot_pr_curves(queries, results):
     fig, axes = plt.subplots(1, len(queries) + 1, figsize=(4 * (len(queries) + 1), 4), sharey=True)
-    styles = {"simple": ("#475467", "--"), "advanced": ("#1F4FD8", "-")}
+    styles = {"simple": ("#475467", "--"), "advanced": ("#1F4FD8", "-"), "llm_rerank": ("#D8561F", "-")}
 
     for ax, q_id in zip(axes, queries):
         for setup in SETUPS:
