@@ -64,6 +64,28 @@ venv/bin/python evaluate.py
 
 Mostra P@10, AP e MAP por setup e gera `figures/pr_curves.png`.
 
+## Expansão de documentos (Doc2Query)
+
+Todo o código está em `doc_expansion/`. Na indexação, o modelo
+`doc2query/msmarco-t5-base-v1` (T5) gera, para cada CVE, as queries com que
+provavelmente seria procurado, a partir dos campos `description`, `vendor`,
+`product` e `summary` (campos vazios ou `n/a` são ignorados).
+
+O script `doc_expansion/doc2query.py` corre o modelo e escreve
+`doc_expansion/cves_expanded.json` (os CVEs de `final_cves.json` com o campo
+`expansion`). Parâmetros (no topo do script): amostragem top-k com `TOP_K = 10` e
+`TEMPERATURE = 1.0`, como no artigo do Doc2Query, e `NUM_QUERIES = 20` queries
+por CVE. CVEs que já têm `expansion` nesse ficheiro não são gerados de novo, por isso
+uma execução interrompida continua onde parou e correr de novo não volta a correr o
+modelo.
+
+```bash
+make -f doc_expansion/Makefile doc-expansion            # gerar + criar e popular a collection
+make -f doc_expansion/Makefile doc-expansion-generate   # só gerar cves_expanded.json
+make -f doc_expansion/Makefile doc-expansion-solr       # só criar, configurar e popular
+make -f doc_expansion/Makefile doc-expansion-clean      # apagar a collection
+```
+
 ## Outros comandos
 
 Para apenas preparar o ambiente e instalar dependências:
