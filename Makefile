@@ -10,8 +10,9 @@ SCHEMA_SIMPLE = schema_simple.json
 SCHEMA_ADVANCED = schema_advanced.json
 JSON_FILE = final_cves.json
 SOLR_IMAGE = solr:latest
+QR_MODES = cwe llm combined
 
-.PHONY: preparation setup install run clean solr-setup run-container create-collections configure-schemas populate-collections clean-solr
+.PHONY: preparation setup install run clean solr-setup run-container create-collections configure-schemas populate-collections clean-solr build-thesaurus query-reformulation
 
 preparation: setup install run
 
@@ -89,6 +90,13 @@ populate-collections:
 		-H 'Content-Type: application/json' \
 		--data-binary @/tmp/$(JSON_FILE)
 	@echo "Both collections populated successfully!"
+
+build-thesaurus: install
+	@mkdir -p runs
+	@bash -o pipefail -c '$(PYTHON) -m query_reformulation.build_thesaurus | tee runs/thesaurus_log.txt'
+
+query-reformulation: build-thesaurus
+	@bash -o pipefail -c '$(PYTHON) -m query_reformulation.query_reformulation --modes $(QR_MODES) | tee runs/qr_log.txt'
 
 clean-solr:
 	@echo "Removing container '$(SOLR_CONTAINER_NAME)'..."

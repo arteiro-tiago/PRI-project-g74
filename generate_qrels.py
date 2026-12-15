@@ -12,6 +12,7 @@ SOLR_URLS = {
 CSV_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
 ROWS_TO_FETCH = 30
+EXTRA_RUNS = ["llm_rerank", "qr_cwe", "qr_llm", "qr_combined", "semantic", "doc_reformulation"]
 
 QUERIES = {
     "1": "XSS dashboard administration panel",
@@ -79,6 +80,14 @@ def main():
         with open(run_path, "w", encoding="utf-8") as run_file:
             json.dump(run, run_file, indent=4)
         print(f"Saved ranking to '{run_path}'")
+
+    for name in EXTRA_RUNS:
+        extra_path = RUNS_DIR / f"{name}.json"
+        if not extra_path.exists():
+            continue
+        for q_id, doc_ids in json.loads(extra_path.read_text(encoding="utf-8")).items():
+            pooled_docs.setdefault(q_id, set()).update(doc_ids[:ROWS_TO_FETCH])
+        print(f"Added '{extra_path.name}' to the pool")
 
     with open(CSV_FILENAME, mode="w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=FIELDNAMES)

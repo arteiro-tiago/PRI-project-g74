@@ -9,7 +9,15 @@ import numpy as np
 QRELS_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
 FIGURE_PATH = Path("figures") / "pr_curves.png"
-SETUPS = ["simple", "advanced", "llm_rerank"]
+STYLES = {
+    "simple": ("#475467", "--"),
+    "advanced": ("#1F4FD8", "-"),
+    "llm_rerank": ("#D8561F", "-"),
+    "qr_cwe": ("#2E9E5B", "-"),
+    "qr_llm": ("#D4A017", "-"),
+    "qr_combined": ("#8E44AD", "-"),
+}
+SETUPS = [name for name in STYLES if (RUNS_DIR / f"{name}.json").exists()]
 K = 10
 RECALL_LEVELS = np.linspace(0.0, 1.0, 11)
 
@@ -94,35 +102,32 @@ def evaluate():
 
 
 def print_results(queries, results):
-    header = f"{'Query':<7}{'Rel':>5}" + "".join(
-        f"{f'P@{K} ' + s:>16}{'AP ' + s:>16}" for s in SETUPS
-    )
-    print(header)
-    print("-" * len(header))
-    for q_id in queries:
-        line = f"Q{q_id:<6}{results[SETUPS[0]][q_id]['relevant']:>5}"
-        for setup in SETUPS:
-            r = results[setup][q_id]
-            line += f"{r['p10']:>16.2f}{r['ap']:>16.2f}"
-        print(line)
+    width = max(len(name) for name in SETUPS) + 2
 
-    print()
-    for setup in SETUPS:
-        mean_ap = np.mean([results[setup][q]["ap"] for q in queries])
-        mean_p10 = np.mean([results[setup][q]["p10"] for q in queries])
-        print(f"{setup:<9} MAP = {mean_ap:.2f}   mean P@{K} = {mean_p10:.2f}")
+    def table(title, metric):
+        print(f"\n{title}")
+        print(f"{'Query':<7}{'Rel':>5}" + "".join(f"{name:>{width}}" for name in SETUPS))
+        for q_id in queries:
+            row = f"Q{q_id:<6}{results[SETUPS[0]][q_id]['relevant']:>5}"
+            print(row + "".join(f"{results[name][q_id][metric]:>{width}.2f}" for name in SETUPS))
+        means = [np.mean([results[name][q][metric] for q in queries]) for name in SETUPS]
+        print(f"{'Mean':<12}" + "".join(f"{m:>{width}.2f}" for m in means))
 
-    print("\nLaTeX rows:")
+    table(f"P@{K}", "p10")
+    table("AP (last row = MAP)", "ap")
+
+    print("\nLaTeX rows (P@10 per setup, then AP per setup; columns: " + ", ".join(SETUPS) + "):")
     for q_id in queries:
-        s, a = results["simple"][q_id], results["advanced"][q_id]
-        print(f"Q{q_id} & {s['p10']:.2f} & {a['p10']:.2f} & {s['ap']:.2f} & {a['ap']:.2f} \\\\")
-    maps = [np.mean([results[setup][q]["ap"] for q in queries]) for setup in SETUPS]
-    print(f"\\textbf{{MAP}} & & & {maps[0]:.2f} & {maps[1]:.2f} \\\\")
+        cells = [f"{results[n][q_id]['p10']:.2f}" for n in SETUPS] + [f"{results[n][q_id]['ap']:.2f}" for n in SETUPS]
+        print(f"Q{q_id} & " + " & ".join(cells) + " \\\\")
+    cells = [f"{np.mean([results[n][q]['p10'] for q in queries]):.2f}" for n in SETUPS]
+    cells += [f"{np.mean([results[n][q]['ap'] for q in queries]):.2f}" for n in SETUPS]
+    print("\\textbf{Mean/MAP} & " + " & ".join(cells) + " \\\\")
 
 
 def plot_pr_curves(queries, results):
     fig, axes = plt.subplots(1, len(queries) + 1, figsize=(4 * (len(queries) + 1), 4), sharey=True)
-    styles = {"simple": ("#475467", "--"), "advanced": ("#1F4FD8", "-"), "llm_rerank": ("#D8561F", "-")}
+    styles = STYLES
 
     for ax, q_id in zip(axes, queries):
         for setup in SETUPS:
