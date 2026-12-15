@@ -1,12 +1,13 @@
-VENV = venv
+ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+VENV = $(ROOT)/venv
 PYTHON = $(VENV)/bin/python
 
-DIR = doc_expansion
+DIR = $(ROOT)/doc_expansion
 SOLR_CONTAINER_NAME = my-solr
 SOLR_PORT = 8983
 SCHEMA_EXPANDED = $(DIR)/schema_expanded.json
 
-DOC2QUERY = $(PYTHON) $(DIR)/doc2query.py
+DOC2QUERY = cd $(ROOT) && $(PYTHON) $(DIR)/doc2query.py
 
 .PHONY: doc-expansion-q20 doc-expansion-q10 doc-expansion-q10_short doc-expansion-q5_short \
 	doc-expansion-create-collection-q20 doc-expansion-create-collection-q10 doc-expansion-create-collection-q10_short doc-expansion-create-collection-q5_short \
