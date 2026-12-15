@@ -7,9 +7,11 @@ from pathlib import Path
 SOLR_URLS = {
     "simple": "http://localhost:8983/solr/cves_simple/select",
     "advanced": "http://localhost:8983/solr/cves_advanced/select",
+    "expanded_q20": "http://localhost:8983/solr/cves_expanded_q20/select",
 }
 
 CSV_FILENAME = "qrels_template.csv"
+EXTRA_QRELS = [Path("doc_expansion") / "qrels_template.csv"]
 RUNS_DIR = Path("runs")
 ROWS_TO_FETCH = 30
 
@@ -30,7 +32,15 @@ SETUPS = {
         "qf": "cve_id^10 summary^5 description^3 affected^2 text_all^1",
         "pf": "summary^10 description^5",
         "bq": "cvss_severity:CRITICAL^3 cvss_severity:HIGH^1.5",
-    }
+    },
+    # Doc2Query expansion with 20 queries per CVE (see doc_expansion/): the advanced setup
+    # plus the generated queries in the "expansion" field.
+    "expanded_q20": {
+        "defType": "edismax",
+        "qf": "cve_id^10 summary^5 description^3 affected^2 expansion^2 text_all^1",
+        "pf": "summary^10 description^5",
+        "bq": "cvss_severity:CRITICAL^3 cvss_severity:HIGH^1.5",
+    },
 }
 
 FIELDNAMES = ["query", "iteration", "document id", "relevant"]
@@ -64,7 +74,10 @@ def load_existing_judgments(path):
 
 def main():
     RUNS_DIR.mkdir(exist_ok=True)
-    judgments = load_existing_judgments(CSV_FILENAME)
+    judgments = {}
+    for path in EXTRA_QRELS:
+        judgments.update(load_existing_judgments(path))
+    judgments.update(load_existing_judgments(CSV_FILENAME))
     pooled_docs = {q_id: set() for q_id in QUERIES}
 
     for setup_name, endpoint in SOLR_URLS.items():
@@ -92,8 +105,10 @@ def main():
                     "relevant": judgments.get((q_id, doc_id), ""),
                 })
 
+    total = sum(len(doc_ids) for doc_ids in pooled_docs.values())
     kept = sum(1 for key in judgments if key[1] in pooled_docs.get(key[0], set()))
-    print(f"File '{CSV_FILENAME}' generated ({kept} existing judgments kept)")
+    print(f"File '{CSV_FILENAME}' generated: {total} documents, {kept} already judged, "
+          f"{total - kept} to judge")
 
 
 if __name__ == "__main__":

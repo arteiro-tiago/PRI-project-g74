@@ -9,7 +9,7 @@ import numpy as np
 QRELS_FILENAME = "qrels_template.csv"
 RUNS_DIR = Path("runs")
 FIGURE_PATH = Path("figures") / "pr_curves.png"
-SETUPS = ["simple", "advanced"]
+SETUPS = ["simple", "advanced", "expanded_q20"]
 K = 10
 RECALL_LEVELS = np.linspace(0.0, 1.0, 11)
 
@@ -95,7 +95,7 @@ def evaluate():
 
 def print_results(queries, results):
     header = f"{'Query':<7}{'Rel':>5}" + "".join(
-        f"{f'P@{K} ' + s:>16}{'AP ' + s:>16}" for s in SETUPS
+        f"{f'P@{K} ' + s:>20}{'AP ' + s:>20}" for s in SETUPS
     )
     print(header)
     print("-" * len(header))
@@ -103,26 +103,31 @@ def print_results(queries, results):
         line = f"Q{q_id:<6}{results[SETUPS[0]][q_id]['relevant']:>5}"
         for setup in SETUPS:
             r = results[setup][q_id]
-            line += f"{r['p10']:>16.2f}{r['ap']:>16.2f}"
+            line += f"{r['p10']:>20.2f}{r['ap']:>20.2f}"
         print(line)
 
     print()
     for setup in SETUPS:
         mean_ap = np.mean([results[setup][q]["ap"] for q in queries])
         mean_p10 = np.mean([results[setup][q]["p10"] for q in queries])
-        print(f"{setup:<9} MAP = {mean_ap:.2f}   mean P@{K} = {mean_p10:.2f}")
+        print(f"{setup:<13} MAP = {mean_ap:.2f}   mean P@{K} = {mean_p10:.2f}")
 
-    print("\nLaTeX rows:")
+    # Columns: P@10 of each setup, then AP of each setup.
+    print("\nLaTeX rows (" + " & ".join([f"P@{K} {s}" for s in SETUPS] + [f"AP {s}" for s in SETUPS]) + "):")
     for q_id in queries:
-        s, a = results["simple"][q_id], results["advanced"][q_id]
-        print(f"Q{q_id} & {s['p10']:.2f} & {a['p10']:.2f} & {s['ap']:.2f} & {a['ap']:.2f} \\\\")
-    maps = [np.mean([results[setup][q]["ap"] for q in queries]) for setup in SETUPS]
-    print(f"\\textbf{{MAP}} & & & {maps[0]:.2f} & {maps[1]:.2f} \\\\")
+        cells = [f"{results[s][q_id]['p10']:.2f}" for s in SETUPS] + [f"{results[s][q_id]['ap']:.2f}" for s in SETUPS]
+        print(f"Q{q_id} & " + " & ".join(cells) + " \\\\")
+    maps = [f"{np.mean([results[s][q]['ap'] for q in queries]):.2f}" for s in SETUPS]
+    print("\\textbf{MAP}" + " & " * (len(SETUPS) + 1) + " & ".join(maps) + " \\\\")
 
 
 def plot_pr_curves(queries, results):
     fig, axes = plt.subplots(1, len(queries) + 1, figsize=(4 * (len(queries) + 1), 4), sharey=True)
-    styles = {"simple": ("#475467", "--"), "advanced": ("#1F4FD8", "-")}
+    styles = {
+        "simple": ("#475467", "--"),
+        "advanced": ("#1F4FD8", "-"),
+        "expanded_q20": ("#D9480F", "-."),
+    }
 
     for ax, q_id in zip(axes, queries):
         for setup in SETUPS:
