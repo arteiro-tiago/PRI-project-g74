@@ -1,0 +1,6 @@
+{
+ "gemini-3.8-flash|llm|1": "xss cross site scripting dashboard administration panel admin web database management console interface portal manager",
+ "gemini-3.8-flash|llm|2": "unauthenticated remote code execution framework rce arbitrary command injection execute attacker authentication web application",
+ "gemini-3.8-flash|llm|3": "privilege escalation Linux kernel remote attacker gain root elevated execute arbitrary code network bypass access",
+ "gemini-3.8-flash|llm|4": "memory corruption buffer overflow denial service code execution network services protocols remote arbitrary crash heap stack packet daemon"
+}

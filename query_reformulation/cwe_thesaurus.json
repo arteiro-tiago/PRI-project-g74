@@ -1,0 +1,1601 @@
+{
+  "CWE-1038": {
+    "name": "Insecure Automated Optimizations",
+    "terms": [
+      "Insecure Automated Optimizations"
+    ]
+  },
+  "CWE-113": {
+    "name": "Improper Neutralization of CRLF Sequences in HTTP Headers",
+    "terms": [
+      "Improper Neutralization of CRLF Sequences in HTTP Headers",
+      "HTTP Request Splitting",
+      "HTTP Response Splitting"
+    ]
+  },
+  "CWE-114": {
+    "name": "Process Control",
+    "terms": [
+      "Process Control"
+    ]
+  },
+  "CWE-116": {
+    "name": "Improper Encoding or Escaping of Output",
+    "terms": [
+      "Improper Encoding or Escaping of Output",
+      "Output Sanitization",
+      "Output Validation",
+      "Output Encoding"
+    ]
+  },
+  "CWE-117": {
+    "name": "Improper Output Neutralization for Logs",
+    "terms": [
+      "Improper Output Neutralization for Logs",
+      "Log forging"
+    ]
+  },
+  "CWE-1188": {
+    "name": "Initialization of a Resource with an Insecure Default",
+    "terms": [
+      "Initialization of a Resource with an Insecure Default"
+    ]
+  },
+  "CWE-119": {
+    "name": "Improper Restriction of Operations within the Bounds of a Memory Buffer",
+    "terms": [
+      "Improper Restriction of Operations within the Bounds of a Memory Buffer",
+      "Buffer Overflow",
+      "buffer overrun",
+      "memory safety"
+    ]
+  },
+  "CWE-1191": {
+    "name": "On-Chip Debug and Test Interface With Improper Access Control",
+    "terms": [
+      "On-Chip Debug and Test Interface With Improper Access Control"
+    ]
+  },
+  "CWE-120": {
+    "name": "Buffer Copy without Checking Size of Input",
+    "terms": [
+      "Buffer Copy without Checking Size of Input",
+      "Classic Buffer Overflow",
+      "Unbounded Transfer"
+    ]
+  },
+  "CWE-1204": {
+    "name": "Generation of Weak Initialization Vector (IV)",
+    "terms": [
+      "Generation of Weak Initialization Vector (IV)"
+    ]
+  },
+  "CWE-121": {
+    "name": "Stack-based Buffer Overflow",
+    "terms": [
+      "Stack-based Buffer Overflow",
+      "Stack Overflow",
+      "Stack Buffer Overflow"
+    ]
+  },
+  "CWE-122": {
+    "name": "Heap-based Buffer Overflow",
+    "terms": [
+      "Heap-based Buffer Overflow",
+      "Heap Overflow",
+      "Heap Buffer Overflow"
+    ]
+  },
+  "CWE-123": {
+    "name": "Write-what-where Condition",
+    "terms": [
+      "Write-what-where Condition"
+    ]
+  },
+  "CWE-1230": {
+    "name": "Exposure of Sensitive Information Through Metadata",
+    "terms": [
+      "Exposure of Sensitive Information Through Metadata"
+    ]
+  },
+  "CWE-1236": {
+    "name": "Improper Neutralization of Formula Elements in a CSV File",
+    "terms": [
+      "Improper Neutralization of Formula Elements in a CSV File",
+      "CSV Injection",
+      "Formula Injection",
+      "Excel Macro Injection"
+    ]
+  },
+  "CWE-125": {
+    "name": "Out-of-bounds Read",
+    "terms": [
+      "Out-of-bounds Read",
+      "OOB read"
+    ]
+  },
+  "CWE-1258": {
+    "name": "Exposure of Sensitive System Information Due to Uncleared Debug Information",
+    "terms": [
+      "Exposure of Sensitive System Information Due to Uncleared Debug Information"
+    ]
+  },
+  "CWE-126": {
+    "name": "Buffer Over-read",
+    "terms": [
+      "Buffer Over-read"
+    ]
+  },
+  "CWE-1262": {
+    "name": "Improper Access Control for Register Interface",
+    "terms": [
+      "Improper Access Control for Register Interface"
+    ]
+  },
+  "CWE-1272": {
+    "name": "Sensitive Information Uncleared Before Debug/Power State Transition",
+    "terms": [
+      "Sensitive Information Uncleared Before Debug/Power State Transition"
+    ]
+  },
+  "CWE-1281": {
+    "name": "Sequence of Processor Instructions Leads to Unexpected Behavior",
+    "terms": [
+      "Sequence of Processor Instructions Leads to Unexpected Behavior"
+    ]
+  },
+  "CWE-1284": {
+    "name": "Improper Validation of Specified Quantity in Input",
+    "terms": [
+      "Improper Validation of Specified Quantity in Input"
+    ]
+  },
+  "CWE-1289": {
+    "name": "Improper Validation of Unsafe Equivalence in Input",
+    "terms": [
+      "Improper Validation of Unsafe Equivalence in Input"
+    ]
+  },
+  "CWE-129": {
+    "name": "Improper Validation of Array Index",
+    "terms": [
+      "Improper Validation of Array Index",
+      "out-of-bounds array index",
+      "index-out-of-range",
+      "array index underflow"
+    ]
+  },
+  "CWE-1295": {
+    "name": "Debug Messages Revealing Unnecessary Information",
+    "terms": [
+      "Debug Messages Revealing Unnecessary Information"
+    ]
+  },
+  "CWE-131": {
+    "name": "Incorrect Calculation of Buffer Size",
+    "terms": [
+      "Incorrect Calculation of Buffer Size"
+    ]
+  },
+  "CWE-1319": {
+    "name": "Improper Protection against Electromagnetic Fault Injection (EM-FI)",
+    "terms": [
+      "Improper Protection against Electromagnetic Fault Injection (EM-FI)"
+    ]
+  },
+  "CWE-1321": {
+    "name": "Improperly Controlled Modification of Object Prototype Attributes",
+    "terms": [
+      "Improperly Controlled Modification of Object Prototype Attributes",
+      "Prototype Pollution"
+    ]
+  },
+  "CWE-1333": {
+    "name": "Inefficient Regular Expression Complexity",
+    "terms": [
+      "Inefficient Regular Expression Complexity",
+      "ReDoS",
+      "Regular Expression Denial of Service",
+      "Catastrophic backtracking"
+    ]
+  },
+  "CWE-1336": {
+    "name": "Improper Neutralization of Special Elements Used in a Template Engine",
+    "terms": [
+      "Improper Neutralization of Special Elements Used in a Template Engine",
+      "Server-Side Template Injection / SSTI",
+      "Client-Side Template Injection / CSTI"
+    ]
+  },
+  "CWE-134": {
+    "name": "Use of Externally-Controlled Format String",
+    "terms": [
+      "Use of Externally-Controlled Format String"
+    ]
+  },
+  "CWE-138": {
+    "name": "Improper Neutralization of Special Elements",
+    "terms": [
+      "Improper Neutralization of Special Elements"
+    ]
+  },
+  "CWE-1392": {
+    "name": "Use of Default Credentials",
+    "terms": [
+      "Use of Default Credentials"
+    ]
+  },
+  "CWE-1393": {
+    "name": "Use of Default Password",
+    "terms": [
+      "Use of Default Password"
+    ]
+  },
+  "CWE-15": {
+    "name": "External Control of System or Configuration Setting",
+    "terms": [
+      "External Control of System or Configuration Setting"
+    ]
+  },
+  "CWE-150": {
+    "name": "Improper Neutralization of Escape, Meta, or Control Sequences",
+    "terms": [
+      "Improper Neutralization of Escape, Meta, or Control Sequences",
+      "ANSI injection"
+    ]
+  },
+  "CWE-176": {
+    "name": "Improper Handling of Unicode Encoding",
+    "terms": [
+      "Improper Handling of Unicode Encoding"
+    ]
+  },
+  "CWE-178": {
+    "name": "Improper Handling of Case Sensitivity",
+    "terms": [
+      "Improper Handling of Case Sensitivity"
+    ]
+  },
+  "CWE-183": {
+    "name": "Permissive List of Allowed Inputs",
+    "terms": [
+      "Permissive List of Allowed Inputs",
+      "Allowlist / Allow List",
+      "Safelist / Safe List",
+      "Whitelist / White List"
+    ]
+  },
+  "CWE-190": {
+    "name": "Integer Overflow or Wraparound",
+    "terms": [
+      "Integer Overflow or Wraparound",
+      "Overflow",
+      "Wraparound",
+      "wrap, wrap-around, wrap around",
+      "Year 2038 problem, Y2K38, Y2038, Epochalypse"
+    ]
+  },
+  "CWE-191": {
+    "name": "Integer Underflow (Wrap or Wraparound)",
+    "terms": [
+      "Integer Underflow (Wrap or Wraparound)",
+      "Integer underflow"
+    ]
+  },
+  "CWE-193": {
+    "name": "Off-by-one Error",
+    "terms": [
+      "Off-by-one Error",
+      "off-by-five"
+    ]
+  },
+  "CWE-20": {
+    "name": "Improper Input Validation",
+    "terms": [
+      "Improper Input Validation"
+    ]
+  },
+  "CWE-200": {
+    "name": "Exposure of Sensitive Information to an Unauthorized Actor",
+    "terms": [
+      "Exposure of Sensitive Information to an Unauthorized Actor",
+      "Information Disclosure",
+      "Information Leak"
+    ]
+  },
+  "CWE-201": {
+    "name": "Insertion of Sensitive Information Into Sent Data",
+    "terms": [
+      "Insertion of Sensitive Information Into Sent Data"
+    ]
+  },
+  "CWE-202": {
+    "name": "Exposure of Sensitive Information Through Data Queries",
+    "terms": [
+      "Exposure of Sensitive Information Through Data Queries"
+    ]
+  },
+  "CWE-203": {
+    "name": "Observable Discrepancy",
+    "terms": [
+      "Observable Discrepancy",
+      "Side Channel Attack"
+    ]
+  },
+  "CWE-204": {
+    "name": "Observable Response Discrepancy",
+    "terms": [
+      "Observable Response Discrepancy"
+    ]
+  },
+  "CWE-208": {
+    "name": "Observable Timing Discrepancy",
+    "terms": [
+      "Observable Timing Discrepancy"
+    ]
+  },
+  "CWE-209": {
+    "name": "Generation of Error Message Containing Sensitive Information",
+    "terms": [
+      "Generation of Error Message Containing Sensitive Information"
+    ]
+  },
+  "CWE-212": {
+    "name": "Improper Removal of Sensitive Information Before Storage or Transfer",
+    "terms": [
+      "Improper Removal of Sensitive Information Before Storage or Transfer"
+    ]
+  },
+  "CWE-22": {
+    "name": "Improper Limitation of a Pathname to a Restricted Directory",
+    "terms": [
+      "Improper Limitation of a Pathname to a Restricted Directory",
+      "Path traversal",
+      "Directory traversal",
+      "Path transversal"
+    ]
+  },
+  "CWE-221": {
+    "name": "Information Loss or Omission",
+    "terms": [
+      "Information Loss or Omission"
+    ]
+  },
+  "CWE-23": {
+    "name": "Relative Path Traversal",
+    "terms": [
+      "Relative Path Traversal",
+      "Zip Slip"
+    ]
+  },
+  "CWE-244": {
+    "name": "Improper Clearing of Heap Memory Before Release",
+    "terms": [
+      "Improper Clearing of Heap Memory Before Release",
+      "Heap Inspection"
+    ]
+  },
+  "CWE-248": {
+    "name": "Uncaught Exception",
+    "terms": [
+      "Uncaught Exception"
+    ]
+  },
+  "CWE-25": {
+    "name": "Path Traversal: '/../filedir'",
+    "terms": [
+      "Path Traversal: '/../filedir'"
+    ]
+  },
+  "CWE-250": {
+    "name": "Execution with Unnecessary Privileges",
+    "terms": [
+      "Execution with Unnecessary Privileges",
+      "Excessive Agency"
+    ]
+  },
+  "CWE-252": {
+    "name": "Unchecked Return Value",
+    "terms": [
+      "Unchecked Return Value"
+    ]
+  },
+  "CWE-256": {
+    "name": "Plaintext Storage of a Password",
+    "terms": [
+      "Plaintext Storage of a Password"
+    ]
+  },
+  "CWE-257": {
+    "name": "Storing Passwords in a Recoverable Format",
+    "terms": [
+      "Storing Passwords in a Recoverable Format"
+    ]
+  },
+  "CWE-259": {
+    "name": "Use of Hard-coded Password",
+    "terms": [
+      "Use of Hard-coded Password"
+    ]
+  },
+  "CWE-260": {
+    "name": "Password in Configuration File",
+    "terms": [
+      "Password in Configuration File"
+    ]
+  },
+  "CWE-266": {
+    "name": "Incorrect Privilege Assignment",
+    "terms": [
+      "Incorrect Privilege Assignment"
+    ]
+  },
+  "CWE-268": {
+    "name": "Privilege Chaining",
+    "terms": [
+      "Privilege Chaining"
+    ]
+  },
+  "CWE-269": {
+    "name": "Improper Privilege Management",
+    "terms": [
+      "Improper Privilege Management"
+    ]
+  },
+  "CWE-27": {
+    "name": "Path Traversal: 'dir/../../filename'",
+    "terms": [
+      "Path Traversal: 'dir/../../filename'"
+    ]
+  },
+  "CWE-272": {
+    "name": "Least Privilege Violation",
+    "terms": [
+      "Least Privilege Violation"
+    ]
+  },
+  "CWE-274": {
+    "name": "Improper Handling of Insufficient Privileges",
+    "terms": [
+      "Improper Handling of Insufficient Privileges"
+    ]
+  },
+  "CWE-276": {
+    "name": "Incorrect Default Permissions",
+    "terms": [
+      "Incorrect Default Permissions"
+    ]
+  },
+  "CWE-277": {
+    "name": "Insecure Inherited Permissions",
+    "terms": [
+      "Insecure Inherited Permissions"
+    ]
+  },
+  "CWE-280": {
+    "name": "Improper Handling of Insufficient Permissions or Privileges",
+    "terms": [
+      "Improper Handling of Insufficient Permissions or Privileges"
+    ]
+  },
+  "CWE-281": {
+    "name": "Improper Preservation of Permissions",
+    "terms": [
+      "Improper Preservation of Permissions"
+    ]
+  },
+  "CWE-284": {
+    "name": "Improper Access Control",
+    "terms": [
+      "Improper Access Control",
+      "Authorization"
+    ]
+  },
+  "CWE-285": {
+    "name": "Improper Authorization",
+    "terms": [
+      "Improper Authorization",
+      "AuthZ"
+    ]
+  },
+  "CWE-287": {
+    "name": "Improper Authentication",
+    "terms": [
+      "Improper Authentication",
+      "authentification",
+      "AuthN",
+      "AuthC"
+    ]
+  },
+  "CWE-288": {
+    "name": "Authentication Bypass Using an Alternate Path or Channel",
+    "terms": [
+      "Authentication Bypass Using an Alternate Path or Channel"
+    ]
+  },
+  "CWE-29": {
+    "name": "Path Traversal: '\\..\\filename'",
+    "terms": [
+      "Path Traversal: '\\..\\filename'"
+    ]
+  },
+  "CWE-290": {
+    "name": "Authentication Bypass by Spoofing",
+    "terms": [
+      "Authentication Bypass by Spoofing"
+    ]
+  },
+  "CWE-294": {
+    "name": "Authentication Bypass by Capture-replay",
+    "terms": [
+      "Authentication Bypass by Capture-replay"
+    ]
+  },
+  "CWE-295": {
+    "name": "Improper Certificate Validation",
+    "terms": [
+      "Improper Certificate Validation"
+    ]
+  },
+  "CWE-297": {
+    "name": "Improper Validation of Certificate with Host Mismatch",
+    "terms": [
+      "Improper Validation of Certificate with Host Mismatch"
+    ]
+  },
+  "CWE-299": {
+    "name": "Improper Check for Certificate Revocation",
+    "terms": [
+      "Improper Check for Certificate Revocation"
+    ]
+  },
+  "CWE-300": {
+    "name": "Channel Accessible by Non-Endpoint",
+    "terms": [
+      "Channel Accessible by Non-Endpoint",
+      "Adversary-in-the-Middle / AITM",
+      "Attacker-in-the-Middle / AITM",
+      "Man-in-the-Middle / MITM",
+      "Person-in-the-Middle / PITM",
+      "Monkey-in-the-Middle",
+      "Monster-in-the-Middle",
+      "Manipulator-in-the-Middle",
+      "On-path attack",
+      "Interception attack"
+    ]
+  },
+  "CWE-303": {
+    "name": "Incorrect Implementation of Authentication Algorithm",
+    "terms": [
+      "Incorrect Implementation of Authentication Algorithm"
+    ]
+  },
+  "CWE-305": {
+    "name": "Authentication Bypass by Primary Weakness",
+    "terms": [
+      "Authentication Bypass by Primary Weakness"
+    ]
+  },
+  "CWE-306": {
+    "name": "Missing Authentication for Critical Functionality",
+    "terms": [
+      "Missing Authentication for Critical Functionality"
+    ]
+  },
+  "CWE-307": {
+    "name": "Improper Restriction of Excessive Authentication Attempts",
+    "terms": [
+      "Improper Restriction of Excessive Authentication Attempts"
+    ]
+  },
+  "CWE-311": {
+    "name": "Missing Encryption of Sensitive Data",
+    "terms": [
+      "Missing Encryption of Sensitive Data"
+    ]
+  },
+  "CWE-312": {
+    "name": "Cleartext Storage of Sensitive Information",
+    "terms": [
+      "Cleartext Storage of Sensitive Information"
+    ]
+  },
+  "CWE-318": {
+    "name": "Cleartext Storage of Sensitive Information in Executable",
+    "terms": [
+      "Cleartext Storage of Sensitive Information in Executable"
+    ]
+  },
+  "CWE-319": {
+    "name": "Cleartext Transmission of Sensitive Information",
+    "terms": [
+      "Cleartext Transmission of Sensitive Information"
+    ]
+  },
+  "CWE-321": {
+    "name": "Use of Hard-coded Cryptographic Key",
+    "terms": [
+      "Use of Hard-coded Cryptographic Key"
+    ]
+  },
+  "CWE-322": {
+    "name": "Key Exchange without Entity Authentication",
+    "terms": [
+      "Key Exchange without Entity Authentication"
+    ]
+  },
+  "CWE-325": {
+    "name": "Missing Cryptographic Step",
+    "terms": [
+      "Missing Cryptographic Step"
+    ]
+  },
+  "CWE-326": {
+    "name": "Inadequate Encryption Strength",
+    "terms": [
+      "Inadequate Encryption Strength"
+    ]
+  },
+  "CWE-327": {
+    "name": "Use of a Broken or Risky Cryptographic Algorithm",
+    "terms": [
+      "Use of a Broken or Risky Cryptographic Algorithm"
+    ]
+  },
+  "CWE-330": {
+    "name": "Use of Insufficiently Random Values",
+    "terms": [
+      "Use of Insufficiently Random Values"
+    ]
+  },
+  "CWE-331": {
+    "name": "Insufficient Entropy",
+    "terms": [
+      "Insufficient Entropy"
+    ]
+  },
+  "CWE-337": {
+    "name": "Predictable Seed in Pseudo-Random Number Generator (PRNG)",
+    "terms": [
+      "Predictable Seed in Pseudo-Random Number Generator (PRNG)"
+    ]
+  },
+  "CWE-338": {
+    "name": "Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)",
+    "terms": [
+      "Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)"
+    ]
+  },
+  "CWE-34": {
+    "name": "Path Traversal: '....//'",
+    "terms": [
+      "Path Traversal: '....//'"
+    ]
+  },
+  "CWE-343": {
+    "name": "Predictable Value Range from Previous Values",
+    "terms": [
+      "Predictable Value Range from Previous Values"
+    ]
+  },
+  "CWE-345": {
+    "name": "Insufficient Verification of Data Authenticity",
+    "terms": [
+      "Insufficient Verification of Data Authenticity"
+    ]
+  },
+  "CWE-346": {
+    "name": "Origin Validation Error",
+    "terms": [
+      "Origin Validation Error"
+    ]
+  },
+  "CWE-347": {
+    "name": "Improper Verification of Cryptographic Signature",
+    "terms": [
+      "Improper Verification of Cryptographic Signature"
+    ]
+  },
+  "CWE-349": {
+    "name": "Acceptance of Extraneous Untrusted Data With Trusted Data",
+    "terms": [
+      "Acceptance of Extraneous Untrusted Data With Trusted Data"
+    ]
+  },
+  "CWE-352": {
+    "name": "Cross-Site Request Forgery",
+    "terms": [
+      "Cross-Site Request Forgery",
+      "Session Riding",
+      "Cross Site Reference Forgery",
+      "XSRF",
+      "CSRF"
+    ]
+  },
+  "CWE-353": {
+    "name": "Missing Support for Integrity Check",
+    "terms": [
+      "Missing Support for Integrity Check"
+    ]
+  },
+  "CWE-354": {
+    "name": "Improper Validation of Integrity Check Value",
+    "terms": [
+      "Improper Validation of Integrity Check Value"
+    ]
+  },
+  "CWE-36": {
+    "name": "Absolute Path Traversal",
+    "terms": [
+      "Absolute Path Traversal"
+    ]
+  },
+  "CWE-362": {
+    "name": "Concurrent Execution using Shared Resource with Improper Synchronization",
+    "terms": [
+      "Concurrent Execution using Shared Resource with Improper Synchronization",
+      "Race Condition"
+    ]
+  },
+  "CWE-367": {
+    "name": "Time-of-check Time-of-use (TOCTOU) Race Condition",
+    "terms": [
+      "Time-of-check Time-of-use (TOCTOU) Race Condition",
+      "TOCTTOU",
+      "TOCCTOU"
+    ]
+  },
+  "CWE-369": {
+    "name": "Divide By Zero",
+    "terms": [
+      "Divide By Zero"
+    ]
+  },
+  "CWE-378": {
+    "name": "Creation of Temporary File With Insecure Permissions",
+    "terms": [
+      "Creation of Temporary File With Insecure Permissions"
+    ]
+  },
+  "CWE-379": {
+    "name": "Creation of Temporary File in Directory with Insecure Permissions",
+    "terms": [
+      "Creation of Temporary File in Directory with Insecure Permissions"
+    ]
+  },
+  "CWE-384": {
+    "name": "Session Fixation",
+    "terms": [
+      "Session Fixation"
+    ]
+  },
+  "CWE-395": {
+    "name": "Use of NullPointerException Catch to Detect NULL Pointer Dereference",
+    "terms": [
+      "Use of NullPointerException Catch to Detect NULL Pointer Dereference"
+    ]
+  },
+  "CWE-400": {
+    "name": "Uncontrolled Resource Consumption",
+    "terms": [
+      "Uncontrolled Resource Consumption",
+      "Resource Exhaustion"
+    ]
+  },
+  "CWE-401": {
+    "name": "Missing Release of Memory after Effective Lifetime",
+    "terms": [
+      "Missing Release of Memory after Effective Lifetime",
+      "Memory Leak"
+    ]
+  },
+  "CWE-404": {
+    "name": "Improper Resource Shutdown or Release",
+    "terms": [
+      "Improper Resource Shutdown or Release"
+    ]
+  },
+  "CWE-405": {
+    "name": "Asymmetric Resource Consumption (Amplification)",
+    "terms": [
+      "Asymmetric Resource Consumption (Amplification)"
+    ]
+  },
+  "CWE-409": {
+    "name": "Improper Handling of Highly Compressed Data (Data Amplification)",
+    "terms": [
+      "Improper Handling of Highly Compressed Data (Data Amplification)"
+    ]
+  },
+  "CWE-415": {
+    "name": "Double Free",
+    "terms": [
+      "Double Free",
+      "Double-free"
+    ]
+  },
+  "CWE-416": {
+    "name": "Use After Free",
+    "terms": [
+      "Use After Free",
+      "Dangling pointer",
+      "UAF",
+      "Use-After-Free"
+    ]
+  },
+  "CWE-420": {
+    "name": "Unprotected Alternate Channel",
+    "terms": [
+      "Unprotected Alternate Channel"
+    ]
+  },
+  "CWE-425": {
+    "name": "Direct Request",
+    "terms": [
+      "Direct Request",
+      "Forced Browsing"
+    ]
+  },
+  "CWE-426": {
+    "name": "Untrusted Search Path",
+    "terms": [
+      "Untrusted Search Path",
+      "Untrusted Path"
+    ]
+  },
+  "CWE-427": {
+    "name": "Uncontrolled Search Path Element",
+    "terms": [
+      "Uncontrolled Search Path Element",
+      "DLL preloading",
+      "Binary planting",
+      "Insecure library loading",
+      "Dependency confusion"
+    ]
+  },
+  "CWE-428": {
+    "name": "Unquoted Search Path or Element",
+    "terms": [
+      "Unquoted Search Path or Element"
+    ]
+  },
+  "CWE-434": {
+    "name": "Unrestricted Upload of File with Dangerous Type",
+    "terms": [
+      "Unrestricted Upload of File with Dangerous Type",
+      "Unrestricted File Upload"
+    ]
+  },
+  "CWE-436": {
+    "name": "Interpretation Conflict",
+    "terms": [
+      "Interpretation Conflict"
+    ]
+  },
+  "CWE-444": {
+    "name": "Inconsistent Interpretation of HTTP Requests",
+    "terms": [
+      "Inconsistent Interpretation of HTTP Requests",
+      "HTTP Request Smuggling",
+      "HTTP Response Smuggling",
+      "HTTP Smuggling"
+    ]
+  },
+  "CWE-449": {
+    "name": "The UI Performs the Wrong Action",
+    "terms": [
+      "The UI Performs the Wrong Action"
+    ]
+  },
+  "CWE-451": {
+    "name": "User Interface (UI) Misrepresentation of Critical Information",
+    "terms": [
+      "User Interface (UI) Misrepresentation of Critical Information"
+    ]
+  },
+  "CWE-453": {
+    "name": "Insecure Default Variable Initialization",
+    "terms": [
+      "Insecure Default Variable Initialization"
+    ]
+  },
+  "CWE-457": {
+    "name": "Use of Uninitialized Variable",
+    "terms": [
+      "Use of Uninitialized Variable"
+    ]
+  },
+  "CWE-459": {
+    "name": "Incomplete Cleanup",
+    "terms": [
+      "Incomplete Cleanup",
+      "Insufficient Cleanup"
+    ]
+  },
+  "CWE-460": {
+    "name": "Improper Cleanup on Thrown Exception",
+    "terms": [
+      "Improper Cleanup on Thrown Exception"
+    ]
+  },
+  "CWE-471": {
+    "name": "Modification of Assumed-Immutable Data (MAID)",
+    "terms": [
+      "Modification of Assumed-Immutable Data (MAID)"
+    ]
+  },
+  "CWE-472": {
+    "name": "External Control of Assumed-Immutable Web Parameter",
+    "terms": [
+      "External Control of Assumed-Immutable Web Parameter",
+      "Assumed-Immutable Parameter Tampering"
+    ]
+  },
+  "CWE-476": {
+    "name": "NULL Pointer Dereference",
+    "terms": [
+      "NULL Pointer Dereference",
+      "NPD",
+      "null deref",
+      "NPE",
+      "nil pointer dereference"
+    ]
+  },
+  "CWE-488": {
+    "name": "Exposure of Data Element to Wrong Session",
+    "terms": [
+      "Exposure of Data Element to Wrong Session"
+    ]
+  },
+  "CWE-489": {
+    "name": "Active Debug Code",
+    "terms": [
+      "Active Debug Code",
+      "Leftover debug code"
+    ]
+  },
+  "CWE-494": {
+    "name": "Download of Code Without Integrity Check",
+    "terms": [
+      "Download of Code Without Integrity Check"
+    ]
+  },
+  "CWE-497": {
+    "name": "Exposure of Sensitive System Information to an Unauthorized Control Sphere",
+    "terms": [
+      "Exposure of Sensitive System Information to an Unauthorized Control Sphere"
+    ]
+  },
+  "CWE-502": {
+    "name": "Deserialization of Untrusted Data",
+    "terms": [
+      "Deserialization of Untrusted Data",
+      "Marshaling/Marshalling, Unmarshaling/Unmarshalling",
+      "Pickling, Unpickling",
+      "PHP Object Injection"
+    ]
+  },
+  "CWE-506": {
+    "name": "Embedded Malicious Code",
+    "terms": [
+      "Embedded Malicious Code"
+    ]
+  },
+  "CWE-521": {
+    "name": "Weak Password Requirements",
+    "terms": [
+      "Weak Password Requirements"
+    ]
+  },
+  "CWE-522": {
+    "name": "Insufficiently Protected Credentials",
+    "terms": [
+      "Insufficiently Protected Credentials"
+    ]
+  },
+  "CWE-523": {
+    "name": "Unprotected Transport of Credentials",
+    "terms": [
+      "Unprotected Transport of Credentials"
+    ]
+  },
+  "CWE-524": {
+    "name": "Use of Cache Containing Sensitive Information",
+    "terms": [
+      "Use of Cache Containing Sensitive Information"
+    ]
+  },
+  "CWE-526": {
+    "name": "Cleartext Storage of Sensitive Information in an Environment Variable",
+    "terms": [
+      "Cleartext Storage of Sensitive Information in an Environment Variable"
+    ]
+  },
+  "CWE-532": {
+    "name": "Insertion of Sensitive Information into Log File",
+    "terms": [
+      "Insertion of Sensitive Information into Log File"
+    ]
+  },
+  "CWE-547": {
+    "name": "Use of Hard-coded, Security-relevant Constants",
+    "terms": [
+      "Use of Hard-coded, Security-relevant Constants"
+    ]
+  },
+  "CWE-552": {
+    "name": "Files or Directories Accessible to External Parties",
+    "terms": [
+      "Files or Directories Accessible to External Parties"
+    ]
+  },
+  "CWE-565": {
+    "name": "Reliance on Cookies without Validation and Integrity Checking",
+    "terms": [
+      "Reliance on Cookies without Validation and Integrity Checking"
+    ]
+  },
+  "CWE-59": {
+    "name": "Improper Link Resolution Before File Access",
+    "terms": [
+      "Improper Link Resolution Before File Access",
+      "insecure temporary file",
+      "Zip Slip",
+      "Link Following"
+    ]
+  },
+  "CWE-590": {
+    "name": "Free of Memory not on the Heap",
+    "terms": [
+      "Free of Memory not on the Heap"
+    ]
+  },
+  "CWE-601": {
+    "name": "URL Redirection to Untrusted Site",
+    "terms": [
+      "URL Redirection to Untrusted Site",
+      "Open Redirect",
+      "Cross-site Redirect",
+      "Cross-domain Redirect",
+      "Unvalidated Redirect",
+      "Drive-by download"
+    ]
+  },
+  "CWE-602": {
+    "name": "Client-Side Enforcement of Server-Side Security",
+    "terms": [
+      "Client-Side Enforcement of Server-Side Security"
+    ]
+  },
+  "CWE-606": {
+    "name": "Unchecked Input for Loop Condition",
+    "terms": [
+      "Unchecked Input for Loop Condition"
+    ]
+  },
+  "CWE-61": {
+    "name": "UNIX Symbolic Link (Symlink) Following",
+    "terms": [
+      "UNIX Symbolic Link (Symlink) Following",
+      "Symlink following",
+      "symlink vulnerability"
+    ]
+  },
+  "CWE-610": {
+    "name": "Externally Controlled Reference to a Resource in Another Sphere",
+    "terms": [
+      "Externally Controlled Reference to a Resource in Another Sphere"
+    ]
+  },
+  "CWE-611": {
+    "name": "Improper Restriction of XML External Entity Reference",
+    "terms": [
+      "Improper Restriction of XML External Entity Reference",
+      "XXE"
+    ]
+  },
+  "CWE-615": {
+    "name": "Inclusion of Sensitive Information in Source Code Comments",
+    "terms": [
+      "Inclusion of Sensitive Information in Source Code Comments"
+    ]
+  },
+  "CWE-617": {
+    "name": "Reachable Assertion",
+    "terms": [
+      "Reachable Assertion",
+      "assertion failure"
+    ]
+  },
+  "CWE-626": {
+    "name": "Null Byte Interaction Error (Poison Null Byte)",
+    "terms": [
+      "Null Byte Interaction Error (Poison Null Byte)"
+    ]
+  },
+  "CWE-639": {
+    "name": "Authorization Bypass Through User-Controlled Key",
+    "terms": [
+      "Authorization Bypass Through User-Controlled Key",
+      "Insecure Direct Object Reference / IDOR",
+      "Broken Object Level Authorization / BOLA",
+      "Horizontal Authorization"
+    ]
+  },
+  "CWE-644": {
+    "name": "Improper Neutralization of HTTP Headers for Scripting Syntax",
+    "terms": [
+      "Improper Neutralization of HTTP Headers for Scripting Syntax"
+    ]
+  },
+  "CWE-648": {
+    "name": "Incorrect Use of Privileged APIs",
+    "terms": [
+      "Incorrect Use of Privileged APIs"
+    ]
+  },
+  "CWE-665": {
+    "name": "Improper Initialization",
+    "terms": [
+      "Improper Initialization"
+    ]
+  },
+  "CWE-667": {
+    "name": "Improper Locking",
+    "terms": [
+      "Improper Locking"
+    ]
+  },
+  "CWE-668": {
+    "name": "Exposure of Resource to Wrong Sphere",
+    "terms": [
+      "Exposure of Resource to Wrong Sphere"
+    ]
+  },
+  "CWE-669": {
+    "name": "Incorrect Resource Transfer Between Spheres",
+    "terms": [
+      "Incorrect Resource Transfer Between Spheres"
+    ]
+  },
+  "CWE-670": {
+    "name": "Always-Incorrect Control Flow Implementation",
+    "terms": [
+      "Always-Incorrect Control Flow Implementation"
+    ]
+  },
+  "CWE-672": {
+    "name": "Operation on a Resource after Expiration or Release",
+    "terms": [
+      "Operation on a Resource after Expiration or Release"
+    ]
+  },
+  "CWE-674": {
+    "name": "Uncontrolled Recursion",
+    "terms": [
+      "Uncontrolled Recursion",
+      "Stack Exhaustion"
+    ]
+  },
+  "CWE-680": {
+    "name": "Integer Overflow to Buffer Overflow",
+    "terms": [
+      "Integer Overflow to Buffer Overflow"
+    ]
+  },
+  "CWE-682": {
+    "name": "Incorrect Calculation",
+    "terms": [
+      "Incorrect Calculation"
+    ]
+  },
+  "CWE-691": {
+    "name": "Insufficient Control Flow Management",
+    "terms": [
+      "Insufficient Control Flow Management"
+    ]
+  },
+  "CWE-693": {
+    "name": "Protection Mechanism Failure",
+    "terms": [
+      "Protection Mechanism Failure"
+    ]
+  },
+  "CWE-697": {
+    "name": "Incorrect Comparison",
+    "terms": [
+      "Incorrect Comparison"
+    ]
+  },
+  "CWE-704": {
+    "name": "Incorrect Type Conversion or Cast",
+    "terms": [
+      "Incorrect Type Conversion or Cast"
+    ]
+  },
+  "CWE-707": {
+    "name": "Improper Neutralization",
+    "terms": [
+      "Improper Neutralization"
+    ]
+  },
+  "CWE-708": {
+    "name": "Incorrect Ownership Assignment",
+    "terms": [
+      "Incorrect Ownership Assignment"
+    ]
+  },
+  "CWE-710": {
+    "name": "Improper Adherence to Coding Standards",
+    "terms": [
+      "Improper Adherence to Coding Standards"
+    ]
+  },
+  "CWE-73": {
+    "name": "External Control of File Name or Path",
+    "terms": [
+      "External Control of File Name or Path"
+    ]
+  },
+  "CWE-732": {
+    "name": "Incorrect Permission Assignment for Critical Resource",
+    "terms": [
+      "Incorrect Permission Assignment for Critical Resource"
+    ]
+  },
+  "CWE-74": {
+    "name": "Improper Neutralization of Special Elements in Output Used by a Downstream Component",
+    "terms": [
+      "Improper Neutralization of Special Elements in Output Used by a Downstream Component",
+      "Injection"
+    ]
+  },
+  "CWE-754": {
+    "name": "Improper Check for Unusual or Exceptional Conditions",
+    "terms": [
+      "Improper Check for Unusual or Exceptional Conditions"
+    ]
+  },
+  "CWE-755": {
+    "name": "Improper Handling of Exceptional Conditions",
+    "terms": [
+      "Improper Handling of Exceptional Conditions"
+    ]
+  },
+  "CWE-763": {
+    "name": "Release of Invalid Pointer or Reference",
+    "terms": [
+      "Release of Invalid Pointer or Reference"
+    ]
+  },
+  "CWE-77": {
+    "name": "Improper Neutralization of Special Elements used in a Command",
+    "terms": [
+      "Improper Neutralization of Special Elements used in a Command",
+      "Command injection"
+    ]
+  },
+  "CWE-770": {
+    "name": "Allocation of Resources Without Limits or Throttling",
+    "terms": [
+      "Allocation of Resources Without Limits or Throttling"
+    ]
+  },
+  "CWE-772": {
+    "name": "Missing Release of Resource after Effective Lifetime",
+    "terms": [
+      "Missing Release of Resource after Effective Lifetime"
+    ]
+  },
+  "CWE-776": {
+    "name": "Improper Restriction of Recursive Entity References in DTDs",
+    "terms": [
+      "Improper Restriction of Recursive Entity References in DTDs",
+      "XEE",
+      "Billion Laughs Attack",
+      "XML Bomb"
+    ]
+  },
+  "CWE-778": {
+    "name": "Insufficient Logging",
+    "terms": [
+      "Insufficient Logging"
+    ]
+  },
+  "CWE-78": {
+    "name": "Improper Neutralization of Special Elements used in an OS Command",
+    "terms": [
+      "Improper Neutralization of Special Elements used in an OS Command",
+      "Shell injection",
+      "Shell metacharacters",
+      "OS Command Injection"
+    ]
+  },
+  "CWE-784": {
+    "name": "Reliance on Cookies without Validation and Integrity Checking in a Security Decision",
+    "terms": [
+      "Reliance on Cookies without Validation and Integrity Checking in a Security Decision"
+    ]
+  },
+  "CWE-787": {
+    "name": "Out-of-bounds Write",
+    "terms": [
+      "Out-of-bounds Write",
+      "Memory Corruption"
+    ]
+  },
+  "CWE-788": {
+    "name": "Access of Memory Location After End of Buffer",
+    "terms": [
+      "Access of Memory Location After End of Buffer"
+    ]
+  },
+  "CWE-789": {
+    "name": "Memory Allocation with Excessive Size Value",
+    "terms": [
+      "Memory Allocation with Excessive Size Value",
+      "Stack Exhaustion"
+    ]
+  },
+  "CWE-79": {
+    "name": "Improper Neutralization of Input During Web Page Generation",
+    "terms": [
+      "Improper Neutralization of Input During Web Page Generation",
+      "Cross-site Scripting",
+      "XSS",
+      "HTML Injection",
+      "Reflected XSS / Non-Persistent XSS / Type 1 XSS",
+      "Stored XSS / Persistent XSS / Type 2 XSS",
+      "DOM-Based XSS / Type 0 XSS",
+      "CSS"
+    ]
+  },
+  "CWE-792": {
+    "name": "Incomplete Filtering of One or More Instances of Special Elements",
+    "terms": [
+      "Incomplete Filtering of One or More Instances of Special Elements"
+    ]
+  },
+  "CWE-798": {
+    "name": "Use of Hard-coded Credentials",
+    "terms": [
+      "Use of Hard-coded Credentials"
+    ]
+  },
+  "CWE-799": {
+    "name": "Improper Control of Interaction Frequency",
+    "terms": [
+      "Improper Control of Interaction Frequency",
+      "Insufficient anti-automation",
+      "Brute force"
+    ]
+  },
+  "CWE-80": {
+    "name": "Improper Neutralization of Script-Related HTML Tags in a Web Page",
+    "terms": [
+      "Improper Neutralization of Script-Related HTML Tags in a Web Page",
+      "Basic XSS"
+    ]
+  },
+  "CWE-804": {
+    "name": "Guessable CAPTCHA",
+    "terms": [
+      "Guessable CAPTCHA"
+    ]
+  },
+  "CWE-805": {
+    "name": "Buffer Access with Incorrect Length Value",
+    "terms": [
+      "Buffer Access with Incorrect Length Value"
+    ]
+  },
+  "CWE-807": {
+    "name": "Reliance on Untrusted Inputs in a Security Decision",
+    "terms": [
+      "Reliance on Untrusted Inputs in a Security Decision"
+    ]
+  },
+  "CWE-822": {
+    "name": "Untrusted Pointer Dereference",
+    "terms": [
+      "Untrusted Pointer Dereference"
+    ]
+  },
+  "CWE-824": {
+    "name": "Access of Uninitialized Pointer",
+    "terms": [
+      "Access of Uninitialized Pointer"
+    ]
+  },
+  "CWE-829": {
+    "name": "Inclusion of Functionality from Untrusted Control Sphere",
+    "terms": [
+      "Inclusion of Functionality from Untrusted Control Sphere"
+    ]
+  },
+  "CWE-835": {
+    "name": "Loop with Unreachable Exit Condition",
+    "terms": [
+      "Loop with Unreachable Exit Condition",
+      "Infinite Loop"
+    ]
+  },
+  "CWE-841": {
+    "name": "Improper Enforcement of Behavioral Workflow",
+    "terms": [
+      "Improper Enforcement of Behavioral Workflow"
+    ]
+  },
+  "CWE-843": {
+    "name": "Access of Resource Using Incompatible Type",
+    "terms": [
+      "Access of Resource Using Incompatible Type",
+      "Type Confusion",
+      "Object Type Confusion"
+    ]
+  },
+  "CWE-862": {
+    "name": "Missing Authorization",
+    "terms": [
+      "Missing Authorization",
+      "AuthZ"
+    ]
+  },
+  "CWE-863": {
+    "name": "Incorrect Authorization",
+    "terms": [
+      "Incorrect Authorization",
+      "AuthZ"
+    ]
+  },
+  "CWE-88": {
+    "name": "Improper Neutralization of Argument Delimiters in a Command",
+    "terms": [
+      "Improper Neutralization of Argument Delimiters in a Command",
+      "Argument Injection"
+    ]
+  },
+  "CWE-89": {
+    "name": "Improper Neutralization of Special Elements used in an SQL Command",
+    "terms": [
+      "Improper Neutralization of Special Elements used in an SQL Command",
+      "SQL Injection",
+      "SQLi"
+    ]
+  },
+  "CWE-90": {
+    "name": "Improper Neutralization of Special Elements used in an LDAP Query",
+    "terms": [
+      "Improper Neutralization of Special Elements used in an LDAP Query",
+      "LDAP Injection"
+    ]
+  },
+  "CWE-908": {
+    "name": "Use of Uninitialized Resource",
+    "terms": [
+      "Use of Uninitialized Resource"
+    ]
+  },
+  "CWE-909": {
+    "name": "Missing Initialization of Resource",
+    "terms": [
+      "Missing Initialization of Resource"
+    ]
+  },
+  "CWE-91": {
+    "name": "XML Injection",
+    "terms": [
+      "XML Injection",
+      "Blind XPath Injection"
+    ]
+  },
+  "CWE-912": {
+    "name": "Hidden Functionality",
+    "terms": [
+      "Hidden Functionality"
+    ]
+  },
+  "CWE-913": {
+    "name": "Improper Control of Dynamically-Managed Code Resources",
+    "terms": [
+      "Improper Control of Dynamically-Managed Code Resources"
+    ]
+  },
+  "CWE-916": {
+    "name": "Use of Password Hash With Insufficient Computational Effort",
+    "terms": [
+      "Use of Password Hash With Insufficient Computational Effort"
+    ]
+  },
+  "CWE-917": {
+    "name": "Improper Neutralization of Special Elements used in an Expression Language Statement",
+    "terms": [
+      "Improper Neutralization of Special Elements used in an Expression Language Statement",
+      "EL Injection",
+      "Expression Language Injection"
+    ]
+  },
+  "CWE-918": {
+    "name": "Server-Side Request Forgery",
+    "terms": [
+      "Server-Side Request Forgery",
+      "XSPA",
+      "SSRF"
+    ]
+  },
+  "CWE-921": {
+    "name": "Storage of Sensitive Data in a Mechanism without Access Control",
+    "terms": [
+      "Storage of Sensitive Data in a Mechanism without Access Control"
+    ]
+  },
+  "CWE-922": {
+    "name": "Insecure Storage of Sensitive Information",
+    "terms": [
+      "Insecure Storage of Sensitive Information"
+    ]
+  },
+  "CWE-923": {
+    "name": "Improper Restriction of Communication Channel to Intended Endpoints",
+    "terms": [
+      "Improper Restriction of Communication Channel to Intended Endpoints"
+    ]
+  },
+  "CWE-926": {
+    "name": "Improper Export of Android Application Components",
+    "terms": [
+      "Improper Export of Android Application Components"
+    ]
+  },
+  "CWE-93": {
+    "name": "Improper Neutralization of CRLF Sequences",
+    "terms": [
+      "Improper Neutralization of CRLF Sequences",
+      "CRLF Injection"
+    ]
+  },
+  "CWE-94": {
+    "name": "Improper Control of Generation of Code",
+    "terms": [
+      "Improper Control of Generation of Code",
+      "Code Injection"
+    ]
+  },
+  "CWE-940": {
+    "name": "Improper Verification of Source of a Communication Channel",
+    "terms": [
+      "Improper Verification of Source of a Communication Channel"
+    ]
+  },
+  "CWE-943": {
+    "name": "Improper Neutralization of Special Elements in Data Query Logic",
+    "terms": [
+      "Improper Neutralization of Special Elements in Data Query Logic",
+      "NoSQL Injection, NoSQLi"
+    ]
+  },
+  "CWE-95": {
+    "name": "Improper Neutralization of Directives in Dynamically Evaluated Code",
+    "terms": [
+      "Improper Neutralization of Directives in Dynamically Evaluated Code",
+      "Eval Injection"
+    ]
+  },
+  "CWE-96": {
+    "name": "Improper Neutralization of Directives in Statically Saved Code",
+    "terms": [
+      "Improper Neutralization of Directives in Statically Saved Code",
+      "Static Code Injection"
+    ]
+  },
+  "CWE-98": {
+    "name": "Improper Control of Filename for Include/Require Statement in PHP Program",
+    "terms": [
+      "Improper Control of Filename for Include/Require Statement in PHP Program",
+      "Remote file include",
+      "RFI",
+      "Local file inclusion",
+      "PHP Remote File Inclusion"
+    ]
+  }
+}
