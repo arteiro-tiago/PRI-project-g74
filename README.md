@@ -106,3 +106,20 @@ Para remover o container contendo o Solr:
 ```bash
 make clean-solr
 ```
+
+## Milestone 3
+
+Com o Solr a correr (`make solr-setup`, `make semantic-setup` e os alvos de
+`doc_expansion/Makefile`):
+
+```bash
+venv/bin/python generate_qrels.py     # rankings e pool
+venv/bin/python rerank.py             # re-ranking sobre o advanced
+venv/bin/python rerank.py --base hybrid_linear_30 --out final_hybrid_rerank   # sistema final
+venv/bin/python evaluate.py           # tabela comparativa e curvas precision-recall
+venv/bin/python analyzer_ablation.py  # ablação dos analyzers
+```
+
+As chaves das APIs ficam num `.env` (fora do repositório). As respostas estão em
+cache, por isso reproduzir os runs não faz chamadas novas. Os julgamentos
+contraditórios resolvidos na junção dos branches estão em `qrels_conflicts.md`.

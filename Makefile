@@ -101,3 +101,17 @@ query-reformulation: build-thesaurus
 clean-solr:
 	@echo "Removing container '$(SOLR_CONTAINER_NAME)'..."
 	-docker rm -f $(SOLR_CONTAINER_NAME)
+
+# Approach 1: dense retrieval cores (embeddings are generated on the host and loaded into Solr).
+.PHONY: semantic-setup
+
+semantic-setup:
+	$(PYTHON) semantic/get_embeddings.py < $(JSON_FILE) > semantic/cves_semantic.json
+	$(PYTHON) semantic/get_embeddings_multi.py < $(JSON_FILE) > semantic/cves_semantic_multi.json
+	@for core in semantic semantic_multi; do \
+		docker exec $(SOLR_CONTAINER_NAME) solr create -c cves_$$core; \
+		curl -sf -X POST -H 'Content-type:application/json' --data-binary @semantic/$${core}_schema.json \
+			http://localhost:$(SOLR_PORT)/solr/cves_$$core/schema; \
+		curl -sf -X POST -H 'Content-type:application/json' --data-binary @semantic/cves_$$core.json \
+			"http://localhost:$(SOLR_PORT)/solr/cves_$$core/update?commit=true"; \
+	done

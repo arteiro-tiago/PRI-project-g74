@@ -28,7 +28,7 @@ def vector_texts(doc):
         yield "summary", doc["summary"].strip()
 
 if __name__ == "__main__":
-    data = json.load(sys.stdin)
+    data = [d for d in json.load(sys.stdin) if d.get("cve_id")]  # skip empty records
     items = [(doc["cve_id"], vt, text) for doc in data for vt, text in vector_texts(doc)]
     embeddings = model.encode([t for _, _, t in items], batch_size=64, show_progress_bar=True, convert_to_tensor=False)
 

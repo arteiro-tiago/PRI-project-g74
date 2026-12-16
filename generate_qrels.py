@@ -21,7 +21,7 @@ CSV_FILENAME = "qrels_template.csv"
 EXTRA_QRELS = [Path("doc_expansion") / "qrels_template.csv"]
 RUNS_DIR = Path("runs")
 ROWS_TO_FETCH = 30
-EXTRA_RUNS = ["llm_rerank", "qr_cwe", "qr_llm", "qr_combined", "semantic", "doc_reformulation"]
+EXTRA_RUNS = ["llm_rerank", "qr_cwe", "qr_llm", "qr_combined", "expanded_q5_short", "expanded_q10_short", "expanded_q10"]
 
 QUERIES = {
     "1": "XSS dashboard administration panel",

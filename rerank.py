@@ -83,6 +83,7 @@ def main():
     ap.add_argument("--model", default="claude-haiku-5-5")
     ap.add_argument("--base", default="advanced", help="lexical run to rerank")
     ap.add_argument("--depth", type=int, default=30, help="how many top docs to rerank")
+    ap.add_argument("--out", default="llm_rerank", help="name of the run to write in runs/")
     args = ap.parse_args()
 
     load_env()
@@ -103,7 +104,7 @@ def main():
         out[q_id] = [c for _, _, c in sorted(scored)] + ranking[args.depth:]
         print(f"Q{q_id}: reranked {len(scored)} docs")
 
-    path = RUNS_DIR / "llm_rerank.json"
+    path = RUNS_DIR / f"{args.out}.json"
     path.write_text(json.dumps(out, indent=4))
     print(f"Saved ranking to '{path}'")
 

@@ -13,7 +13,7 @@ def build_text(doc):
 
 
 if __name__ == "__main__":
-    data = json.load(sys.stdin)
+    data = [d for d in json.load(sys.stdin) if d.get("cve_id")]  # skip empty records
 
     texts = [build_text(doc) for doc in data]
     embeddings = model.encode(texts, batch_size=64, show_progress_bar=True, convert_to_tensor=False)
