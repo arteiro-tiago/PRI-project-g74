@@ -1,5 +1,6 @@
 import csv
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -9,6 +10,12 @@ SOLR_URLS = {
     "advanced": "http://localhost:8983/solr/cves_advanced/select",
     "expanded_q20": "http://localhost:8983/solr/cves_expanded_q20/select",
 }
+SEMANTIC_URL = "http://localhost:8983/solr/cves_semantic/select"
+SEMANTIC_MODEL = "all-MiniLM-L6-v2"
+_semantic_model = None
+SEMANTIC_MULTI_URL = "http://localhost:8983/solr/cves_semantic_multi/select"
+MULTI_TOPK = 150
+HYBRID_DEPTH = 100
 
 CSV_FILENAME = "qrels_template.csv"
 EXTRA_QRELS = [Path("doc_expansion") / "qrels_template.csv"]
@@ -58,6 +65,111 @@ def get_solr_doc_ids(solr_endpoint, query_text, setup_params):
     docs = data.get("response", {}).get("docs", [])
     return [doc["cve_id"] for doc in docs if doc.get("cve_id")]
 
+def solr_knn(url, query_text, top_k, fl="cve_id", fq=None):
+    global _semantic_model
+    if _semantic_model is None:
+        from sentence_transformers import SentenceTransformer
+        _semantic_model = SentenceTransformer(SEMANTIC_MODEL)
+
+    embedding = _semantic_model.encode(query_text, convert_to_tensor=False).tolist()
+    vector = "[" + ",".join(map(str, embedding)) + "]"
+    params = {"q": f"{{!knn f=vector topK={top_k}}}{vector}", "rows": top_k, "fl": fl, "wt": "json"}
+    if fq:
+        params["fq"] = fq
+    request = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode("utf-8"))
+    with urllib.request.urlopen(request) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    return data.get("response", {}).get("docs", [])
+
+def get_semantic_doc_ids(query_text):
+    docs = solr_knn(SEMANTIC_URL, query_text, ROWS_TO_FETCH)
+    return [doc["cve_id"] for doc in docs if doc.get("cve_id")]
+
+def multi_vector_retriever(mode, vec_types=None):
+    fq = "vec_type:(" + " OR ".join(vec_types) + ")" if vec_types else None
+
+    def retrieve(query_text):
+        docs = solr_knn(SEMANTIC_MULTI_URL, query_text, MULTI_TOPK, fl="cve_id,score", fq=fq)
+        by_cve = {}
+        for doc in docs:
+            by_cve.setdefault(doc["cve_id"], []).append(doc["score"])
+        aggregate = max if mode == "max" else (lambda s: sum(s) / len(s))
+        scores = {cve_id: aggregate(s) for cve_id, s in by_cve.items()}
+        return sorted(scores, key=scores.get, reverse=True)[:ROWS_TO_FETCH]
+    return retrieve
+
+def lexical(setup_name):
+    return lambda query_text: get_solr_doc_ids(SOLR_URLS[setup_name], query_text, SETUPS[setup_name])
+
+def scored_lexical(setup_name):
+    def fetch(query_text):
+        params = {"q": query_text, "rows": HYBRID_DEPTH, "fl": "cve_id,score", "wt": "json"}
+        params.update(SETUPS[setup_name])
+        url = f"{SOLR_URLS[setup_name]}?{urllib.parse.urlencode(params)}"
+        with urllib.request.urlopen(url) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        return [(d["cve_id"], d["score"]) for d in data.get("response", {}).get("docs", []) if d.get("cve_id")]
+    return fetch
+
+
+def scored_semantic(query_text):
+    docs = solr_knn(SEMANTIC_URL, query_text, HYBRID_DEPTH, fl="cve_id,score")
+    return [(d["cve_id"], d["score"]) for d in docs if d.get("cve_id")]
+
+
+def hybrid_retriever(fetchers, fusion="rrf", weights=None, k=60):
+    weights = weights or [1.0] * len(fetchers)
+
+    def retrieve(query_text):
+        fused = {}
+        for fetch, weight in zip(fetchers, weights):
+            results = fetch(query_text)
+            if not results:
+                continue
+            if fusion == "rrf":
+                for rank, (cve_id, _) in enumerate(results, start=1):
+                    fused[cve_id] = fused.get(cve_id, 0.0) + weight / (k + rank)
+            else:
+                scores = [s for _, s in results]
+                low, high = min(scores), max(scores)
+                for cve_id, score in results:
+                    norm = (score - low) / (high - low) if high > low else 1.0
+                    fused[cve_id] = fused.get(cve_id, 0.0) + weight * norm
+        return sorted(fused, key=fused.get, reverse=True)[:ROWS_TO_FETCH]
+    return retrieve
+
+RETRIEVERS = {
+    "simple": lexical("simple"),
+    "advanced": lexical("advanced"),
+    "semantic": get_semantic_doc_ids,
+    "semantic_multi_max": multi_vector_retriever("max", ["desc", "product", "summary"]),
+    "semantic_multi_avg": multi_vector_retriever("avg", ["desc", "product", "summary"]),
+    "multi_ctx_max": multi_vector_retriever("max", ["ctx"]),
+    "multi_ctx_summary_max": multi_vector_retriever("max", ["ctx", "summary"]),
+    "hybrid_rrf": hybrid_retriever([scored_lexical("advanced"), scored_semantic]),
+    "hybrid_rrf_sem2": hybrid_retriever([scored_lexical("advanced"), scored_semantic], weights=[1.0, 2.0]),
+    "hybrid_linear_50": hybrid_retriever([scored_lexical("advanced"), scored_semantic], fusion="linear", weights=[0.5, 0.5]),
+    "hybrid_linear_30": hybrid_retriever([scored_lexical("advanced"), scored_semantic], fusion="linear", weights=[0.3, 0.7]),
+}
+
+def run_setup(name, retrieve):
+    run_path = RUNS_DIR / f"{name}.json"
+    run = {}
+    try:
+        for q_id, q_text in QUERIES.items():
+            print(f"Running query [{q_id}] on '{name}'")
+            run[q_id] = retrieve(q_text)
+    except (urllib.error.URLError, ImportError) as error:
+        print(f"Skipping '{name}' ({error})")
+        if run_path.exists():
+            with open(run_path, encoding="utf-8") as run_file:
+                return json.load(run_file)
+        return {}
+
+    with open(run_path, "w", encoding="utf-8") as run_file:
+        json.dump(run, run_file, indent=4)
+    print(f"Saved ranking to '{run_path}'")
+    return run
 
 def load_existing_judgments(path):
     """Keep relevance labels already filled in, so re-running never erases them."""
@@ -80,18 +192,10 @@ def main():
     judgments.update(load_existing_judgments(CSV_FILENAME))
     pooled_docs = {q_id: set() for q_id in QUERIES}
 
-    for setup_name, endpoint in SOLR_URLS.items():
-        run = {}
-        for q_id, q_text in QUERIES.items():
-            print(f"Running query [{q_id}] on '{setup_name}' core")
-            doc_ids = get_solr_doc_ids(endpoint, q_text, SETUPS[setup_name])
-            run[q_id] = doc_ids
-            pooled_docs[q_id].update(doc_ids)
-
-        run_path = RUNS_DIR / f"{setup_name}.json"
-        with open(run_path, "w", encoding="utf-8") as run_file:
-            json.dump(run, run_file, indent=4)
-        print(f"Saved ranking to '{run_path}'")
+    for name, retrieve in RETRIEVERS.items():
+        run = run_setup(name, retrieve)
+        for q_id, doc_ids in run.items():
+            pooled_docs.setdefault(q_id, set()).update(doc_ids)
 
     with open(CSV_FILENAME, mode="w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=FIELDNAMES)

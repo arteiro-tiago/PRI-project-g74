@@ -2,9 +2,11 @@ nvd-json-data-feeds/
 github-advisory-database/
 
 
-
+.venv
 venv/
-
+.vscode/
 __pycache__/
 *.pyc
 *.pyo
+semantic/cves_semantic.json
+semantic/cves_semantic_multi.json
