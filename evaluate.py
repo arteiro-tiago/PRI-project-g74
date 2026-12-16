@@ -24,7 +24,7 @@ RECALL_LEVELS = np.linspace(0.0, 1.0, 11)
 
 # run name -> (group, label)
 SYSTEMS = {
-    "simple": ("M2", "Simple"), "advanced": ("M2", "Advanced"),
+    "simple": ("Lexical", "Simple"), "advanced": ("Lexical", "Advanced"),
     "semantic": ("Dense", "Single vector"),
     "semantic_multi_max": ("Dense", "Multi-vector, max"), "semantic_multi_avg": ("Dense", "Multi-vector, avg"),
     "multi_ctx_max": ("Dense", "Contextual, max"), "multi_ctx_summary_max": ("Dense", "Ctx. + summary, max"),
@@ -39,7 +39,7 @@ SYSTEMS = {
 }
 # one representative per approach, used in the figure and in the top-10 tables
 MAIN = {
-    "advanced": ("Advanced (M2)", "#475467", "--"),
+    "advanced": ("Advanced", "#475467", "--"),
     "hybrid_linear_30": ("Hybrid 0.3/0.7", "#1F4FD8", "-"),
     "qr_llm": ("Query reform. (LLM)", "#D4A017", "-"),
     "expanded_q20": ("Doc2Query (q20)", "#2E9E5B", "-"),
