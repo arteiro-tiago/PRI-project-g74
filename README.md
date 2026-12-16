@@ -41,7 +41,7 @@ venv/bin/python characterizer.py
 Na root do repositório, correr:
 
 ```bash
-make solr-setup
+make solr-setup-m2
 ```
 
 ## Avaliação
@@ -109,14 +109,24 @@ make clean-solr
 
 ## Milestone 3
 
-Com o Solr a correr (`make solr-setup`, `make semantic-setup` e os alvos de
-`doc_expansion/Makefile`):
+Um alvo por método, a correr por esta ordem (cerca de 30 s no total):
 
 ```bash
-venv/bin/python generate_qrels.py     # rankings e pool
-venv/bin/python rerank.py             # re-ranking sobre o advanced
-venv/bin/python rerank.py --base hybrid_linear_30 --out final_hybrid_rerank   # sistema final
-venv/bin/python evaluate.py           # tabela comparativa e curvas precision-recall
+make solr-setup           # container Solr + collection cves_advanced (base lexical)
+make doc-expansion        # collection cves_expanded_q20 + as 4 queries
+make query-reformulation  # as 4 queries reescritas (thesaurus CWE e LLM) sobre cves_advanced
+make hybrid               # embeddings MiniLM + collection cves_semantic + as 4 queries (BM25 + kNN)
+make llm-reranking        # re-ranking por LLM dos resultados do hybrid (sistema final)
+make evaluate             # tabela de métricas e curvas precision-recall
+```
+
+Cada alvo apaga e volta a criar a sua collection, por isso pode ser corrido várias
+vezes. As respostas dos LLMs estão em cache, por isso não é preciso nenhuma chave de API.
+
+Outros scripts (todas as setups, incluindo o pool para avaliação manual):
+
+```bash
+venv/bin/python generate_qrels.py     # rankings de todas as setups e pool
 venv/bin/python analyzer_ablation.py  # ablação dos analyzers
 ```
 

@@ -142,6 +142,7 @@ def hybrid_retriever(fetchers, fusion="rrf", weights=None, k=60):
 RETRIEVERS = {
     "simple": lexical("simple"),
     "advanced": lexical("advanced"),
+    "expanded_q20": lexical("expanded_q20"),
     "semantic": get_semantic_doc_ids,
     "semantic_multi_max": multi_vector_retriever("max", ["desc", "product", "summary"]),
     "semantic_multi_avg": multi_vector_retriever("avg", ["desc", "product", "summary"]),

@@ -13,7 +13,6 @@ import os
 import re
 from pathlib import Path
 
-import anthropic
 
 from generate_qrels import QUERIES
 
@@ -87,7 +86,7 @@ def main():
     args = ap.parse_args()
 
     load_env()
-    client = anthropic.Anthropic()
+    client = None  # created only on a cache miss, so cached runs need no API key
     docs = load_collection()
     base = json.loads((RUNS_DIR / f"{args.base}.json").read_text())
     cache = json.loads(CACHE_PATH.read_text()) if CACHE_PATH.exists() else {}
@@ -98,6 +97,9 @@ def main():
         for rank, cve_id in enumerate(ranking[:args.depth]):
             key = f"{args.model}|{q_id}|{cve_id}"
             if key not in cache:
+                if client is None:
+                    import anthropic
+                    client = anthropic.Anthropic()
                 cache[key] = score(client, args.model, render(docs[cve_id], q_id))
                 CACHE_PATH.write_text(json.dumps(cache, indent=1))
             scored.append((-cache[key], rank, cve_id))

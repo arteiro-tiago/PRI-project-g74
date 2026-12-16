@@ -1,0 +1,57 @@
+[cwe] Q1
+    CWE-79 (1.00) Improper Neutralization of Input During Web Page Generation  [matched: XSS]
+    CWE-80 (0.66) Improper Neutralization of Script-Related HTML Tags in a Web Page  [matched: Basic XSS]
+    q  = XSS dashboard administration panel "Cross site Scripting"^0.3 "HTML Injection"^0.3 "Basic XSS"^0.3
+    bq += cwe:"CWE-79"^2 cwe:"CWE-80"^2
+[cwe] Q2
+    CWE-98 (0.44) Improper Control of Filename for Include/Require Statement in PHP Program  [matched: Remote file include]
+    CWE-250 (0.37) Execution with Unnecessary Privileges  [matched: Execution with Unnecessary Privileges]
+    CWE-94 (0.34) Improper Control of Generation of Code  [matched: Code Injection]
+    q  = unauthenticated remote code execution framework "Remote file include"^0.3 "RFI"^0.3 "Local file inclusion"^0.3 "Execution with Unnecessary Privileges"^0.3 "Excessive Agency"^0.3 "Code Injection"^0.3
+    bq += cwe:"CWE-98"^2 cwe:"CWE-250"^2 cwe:"CWE-94"^2
+[cwe] Q3
+    CWE-269 (0.58) Improper Privilege Management  [matched: Improper Privilege Management]
+    CWE-274 (0.56) Improper Handling of Insufficient Privileges  [matched: Improper Handling of Insufficient Privileges]
+    CWE-266 (0.56) Incorrect Privilege Assignment  [matched: Incorrect Privilege Assignment]
+    q  = privilege escalation Linux kernel "Improper Privilege Management"^0.3 "Improper Handling of Insufficient Privileges"^0.3 "Incorrect Privilege Assignment"^0.3
+    bq += cwe:"CWE-269"^2 cwe:"CWE-274"^2 cwe:"CWE-266"^2
+[cwe] Q4
+    CWE-787 (0.51) Out-of-bounds Write  [matched: Memory Corruption]
+    CWE-1333 (0.44) Inefficient Regular Expression Complexity  [matched: Regular Expression Denial of Service]
+    CWE-119 (0.39) Improper Restriction of Operations within the Bounds of a Memory Buffer  [matched: Buffer Overflow]
+    q  = memory corruption buffer overflow denial of service code execution network services protocols "Out of bounds Write"^0.3 "Inefficient Regular Expression Complexity"^0.3 "ReDoS"^0.3 "Regular Expression Denial of Service"^0.3 "Catastrophic backtracking"^0.3 "buffer overrun"^0.3 "memory safety"^0.3
+    bq += cwe:"CWE-787"^2 cwe:"CWE-1333"^2 cwe:"CWE-119"^2
+Saved ranking to '/home/tmvmonteiro/PRI-project-g74/runs/qr_cwe.json'
+[llm] Q1
+    q  = XSS dashboard administration panel (cross site scripting admin web database management console interface portal manager)^0.5
+[llm] Q2
+    q  = unauthenticated remote code execution framework (rce arbitrary command injection execute attacker authentication web application)^0.5
+[llm] Q3
+    q  = privilege escalation Linux kernel (remote attacker gain root elevated execute arbitrary code network bypass access)^0.5
+[llm] Q4
+    q  = memory corruption buffer overflow denial of service code execution network services protocols (remote arbitrary crash heap stack packet daemon)^0.5
+Saved ranking to '/home/tmvmonteiro/PRI-project-g74/runs/qr_llm.json'
+[combined] Q1
+    CWE-79 (1.00) Improper Neutralization of Input During Web Page Generation  [matched: XSS]
+    CWE-80 (0.66) Improper Neutralization of Script-Related HTML Tags in a Web Page  [matched: Basic XSS]
+    q  = XSS dashboard administration panel (cross site scripting admin web database management console interface portal manager)^0.5 "Cross site Scripting"^0.3 "HTML Injection"^0.3 "Basic XSS"^0.3
+    bq += cwe:"CWE-79"^2 cwe:"CWE-80"^2
+[combined] Q2
+    CWE-98 (0.44) Improper Control of Filename for Include/Require Statement in PHP Program  [matched: Remote file include]
+    CWE-250 (0.37) Execution with Unnecessary Privileges  [matched: Execution with Unnecessary Privileges]
+    CWE-94 (0.34) Improper Control of Generation of Code  [matched: Code Injection]
+    q  = unauthenticated remote code execution framework (rce arbitrary command injection execute attacker authentication web application)^0.5 "Remote file include"^0.3 "RFI"^0.3 "Local file inclusion"^0.3 "Execution with Unnecessary Privileges"^0.3 "Excessive Agency"^0.3 "Code Injection"^0.3
+    bq += cwe:"CWE-98"^2 cwe:"CWE-250"^2 cwe:"CWE-94"^2
+[combined] Q3
+    CWE-269 (0.58) Improper Privilege Management  [matched: Improper Privilege Management]
+    CWE-274 (0.56) Improper Handling of Insufficient Privileges  [matched: Improper Handling of Insufficient Privileges]
+    CWE-266 (0.56) Incorrect Privilege Assignment  [matched: Incorrect Privilege Assignment]
+    q  = privilege escalation Linux kernel (remote attacker gain root elevated execute arbitrary code network bypass access)^0.5 "Improper Privilege Management"^0.3 "Improper Handling of Insufficient Privileges"^0.3 "Incorrect Privilege Assignment"^0.3
+    bq += cwe:"CWE-269"^2 cwe:"CWE-274"^2 cwe:"CWE-266"^2
+[combined] Q4
+    CWE-787 (0.51) Out-of-bounds Write  [matched: Memory Corruption]
+    CWE-1333 (0.44) Inefficient Regular Expression Complexity  [matched: Regular Expression Denial of Service]
+    CWE-119 (0.39) Improper Restriction of Operations within the Bounds of a Memory Buffer  [matched: Buffer Overflow]
+    q  = memory corruption buffer overflow denial of service code execution network services protocols (remote arbitrary crash heap stack packet daemon)^0.5 "Out of bounds Write"^0.3 "Inefficient Regular Expression Complexity"^0.3 "ReDoS"^0.3 "Regular Expression Denial of Service"^0.3 "Catastrophic backtracking"^0.3 "buffer overrun"^0.3 "memory safety"^0.3
+    bq += cwe:"CWE-787"^2 cwe:"CWE-1333"^2 cwe:"CWE-119"^2
+Saved ranking to '/home/tmvmonteiro/PRI-project-g74/runs/qr_combined.json'
