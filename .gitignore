@@ -1,7 +1,7 @@
 nvd-json-data-feeds/
 github-advisory-database/
 
-
+.env
 .venv
 venv/
 .vscode/
